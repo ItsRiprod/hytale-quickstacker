@@ -9,25 +9,35 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
+
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+
 import org.joml.Vector3i;
 
 public class QuickstackerInteraction extends SimpleBlockInteraction {
-    public static final BuilderCodec<QuickstackerInteraction> CODEC = BuilderCodec.builder(QuickstackerInteraction.class, QuickstackerInteraction::new).build();
+    public static final BuilderCodec<QuickstackerInteraction> CODEC = BuilderCodec
+            .builder(QuickstackerInteraction.class, QuickstackerInteraction::new).build();
 
     @Override
-    protected void interactWithBlock(@NonNullDecl World world, @NonNullDecl CommandBuffer<EntityStore> commandBuffer, @NonNullDecl InteractionType interactionType, @NonNullDecl InteractionContext interactionContext, @NullableDecl ItemStack itemStack, @NonNullDecl Vector3i vector3i, @NonNullDecl CooldownHandler cooldownHandler) {
+    protected void interactWithBlock(@Nonnull World world, @Nonnull CommandBuffer<EntityStore> commandBuffer,
+            @Nonnull InteractionType type, @Nonnull InteractionContext interactionContext,
+            @Nullable ItemStack itemInHand,
+            @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock, @Nonnull CooldownHandler cooldownHandler) {
         var ref = interactionContext.getEntity();
         var store = ref.getStore();
         var playerRef = store.getComponent(ref, PlayerRef.getComponentType());
-        if (playerRef == null) return;
+        if (playerRef == null)
+            return;
         StackToNearbyCommand.quickStackToNearbyChests(playerRef);
     }
 
     @Override
-    protected void simulateInteractWithBlock(@NonNullDecl InteractionType interactionType, @NonNullDecl InteractionContext interactionContext, @NullableDecl ItemStack itemStack, @NonNullDecl World world, @NonNullDecl Vector3i vector3i) {
+    protected void simulateInteractWithBlock(@Nonnull InteractionType type, @Nonnull InteractionContext context,
+            @Nullable ItemStack itemInHand, @Nonnull World world, @Nonnull ChunkGrid chunkGrid,
+            @Nonnull Vector3i targetBlock) {
 
     }
 }

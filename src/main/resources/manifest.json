@@ -1,19 +1,28 @@
 {
-  "Group": "steventhorne",
-  "Name": "Quickstacker",
-  "Version": "${project.version}",
-  "Description": "Adds the ability to quick stack to nearby inventories",
-  "Authors": [
-    {
-      "Name": "steventhorne",
-      "Email": "",
-      "Url": "https://github.com/steventhorne"
+    "Group": "steventhorne",
+    "Name": "Quickstacker",
+    "Version": "1.4.0",
+    "Description": "Adds the ability to quick stack to nearby inventories",
+    "Authors": [
+        {
+            "Name": "steventhorne"
+        },
+        {
+            "Name": "Riprod"
+        }
+    ],
+    "Website": "https://github.com/steventhorne/hytale-quickstacker",
+    "Main": "dev.sthorne.hytale.plugins.quickstacker.Plugin",
+    "ServerVersion": "^0.8.0",
+    "Dependencies": {
+        
+    },
+    "IncludesAssetPack": true,
+    "DisabledByDefault": false,
+    "OptionalDependencies": {
+        
+    },
+    "UpdateChecker": {
+        "CurseForge": ""
     }
-  ],
-  "Website": "https://github.com/steventhorne/hytale-quickstacker",
-  "Main": "dev.sthorne.hytale.plugins.quickstacker.Plugin",
-  "ServerVersion": ">=${hytale.server.version}",
-  "Dependencies": {},
-  "IncludesAssetPack": true,
-  "DisabledByDefault": false
 }
